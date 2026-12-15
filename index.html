@@ -184,6 +184,46 @@
         .card h3 { font-size: 1.4rem; margin-bottom: 0.8rem; font-family: 'Space Grotesk'; }
         .card p { font-size: 0.95rem; color: var(--text-muted); }
 
+        /* --- Portfolio --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .project-card:hover { transform: translateY(-6px); border-color: var(--primary); }
+        .project-image-placeholder {
+            min-height: 190px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(219, 39, 119, 0.16));
+            color: var(--text-muted);
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .project-image-placeholder i { font-size: 2rem; color: var(--primary); }
+        .project-image-placeholder span { font-size: 0.85rem; }
+        .project-content { padding: 1.5rem; }
+        .project-content h3 { font-family: 'Space Grotesk'; font-size: 1.3rem; margin-bottom: 0.6rem; }
+        .project-content p { color: var(--text-muted); font-size: 0.95rem; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+        .project-tag {
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            padding: 4px 10px;
+        }
+
         /* --- News Feed --- */
         .news-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
         .live-tag { 
@@ -301,6 +341,7 @@
         <div class="nav-items">
             <a href="#home" class="active">Home</a>
             <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
             <a href="#news">News</a>
             <a href="#contact">Contact</a>
         </div>
@@ -315,7 +356,7 @@
                 <button class="btn btn-primary" onclick="toggleChat()">
                     <i class="fas fa-comment-dots"></i> Chat Now
                 </button>
-                <a href="#services" class="btn btn-glow">
+                <a href="#portfolio" class="btn btn-glow">
                     View Work
                 </a>
             </div>
@@ -363,6 +404,65 @@
                 <h3>Brand Development</h3>
                 <p>Creating unique digital identities that resonate with your target audience.</p>
             </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section-container">
+        <h2 class="section-title">Selected Work</h2>
+        <div class="portfolio-grid">
+            <!-- Replace the placeholder content below with your project details.
+                 Duplicate a project-card article to add more projects. -->
+            <article class="project-card">
+                <div <img
+  class="project-image"
+  src="images/projects/trading-bot.jpg"
+  alt="Screenshot of my trading bot project"
+>
+>>
+                    <i class="fas fa-image" aria-hidden="true"></i>
+                    <span> <div>
+  <span>.project-image {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}</span>
+</div>
+                </div>
+                <div class="project-content">
+                    <h3>Trading Bot Development</h3>
+                    <p>Automated trading solution using Smart money concepts to execute trades based on market data analysis. Works on MT5 desktop version.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Scripting,AI and web development,Stock and Forex Trading/span>
+                    </div>
+                </div>
+            </article>
+            <article class="project-card">
+                <div class="project-image-placeholder">
+                    <i class="fas fa-image" aria-hidden="true"></i>
+                    <span>Add a project image</span>
+                </div>
+                <div class="project-content">
+                    <h3>Project title</h3>
+                    <p>Add a short summary of the project, your role, and the result.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Add a skill or tool</span>
+                    </div>
+                </div>
+            </article>
+            <article class="project-card">
+                <div class="project-image-placeholder">
+                    <i class="fas fa-image" aria-hidden="true"></i>
+                    <span>Add a project image</span>
+                </div>
+                <div class="project-content">
+                    <h3>Project title</h3>
+                    <p>Add a short summary of the project, your role, and the result.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Add a skill or tool</span>
+                    </div>
+                </div>
+            </article>
         </div>
     </section>
 
