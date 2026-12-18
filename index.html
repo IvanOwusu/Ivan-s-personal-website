@@ -576,7 +576,11 @@
         function appendMessage(text, type) {
             const div = document.createElement('div');
             div.className = `msg ${type}`;
-            div.innerHTML = text;
+            if (type === 'user') {
+                div.textContent = text;
+            } else {
+                div.innerHTML = text;
+            }
             chatMessages.appendChild(div);
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
@@ -585,17 +589,17 @@
             if (option === 'contact') {
                 appendMessage("I'd like to reach Ivan.", 'user');
                 setTimeout(() => {
-                    appendMessage("Here is Ivan's direct contact info:<br><br>📧 <b>Email:</b> ivanowusu3@gmail.com<br>📞 <b>Phone/WhatsApp:</b> +233 548 403 607", 'bot');
+                    appendMessage("You can reach Ivan at:<br><br>📧 <b>Email:</b> <a href=\"mailto:ivanowusu3@gmail.com\">ivanowusu3@gmail.com</a><br>📞 <b>Phone/WhatsApp:</b> <a href=\"https://wa.me/233548403607\" target=\"_blank\" rel=\"noopener noreferrer\">+233 548 403 607</a><br>💻 <b>GitHub:</b> <a href=\"https://github.com/IvanOwusu\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/IvanOwusu</a>", 'bot');
                 }, 600);
             } else if (option === 'services') {
                 appendMessage("What does Ivan do?", 'user');
                 setTimeout(() => {
-                    appendMessage("Ivan specializes in:<br>• Digital Marketing<br>• Professional Writing<br>• AI & Web Dev<br>• Mentorship<br>• Brand Development", 'bot');
+                    appendMessage("Ivan's services include:<br>• Marketing analysis and data-driven marketing decisions<br>• AI training and web development<br>• Expert Advisor and automated trading bot development for financial markets<br>• Leadership mentorship and coaching<br>• Business development, strategic partnerships, and growth", 'bot');
                 }, 600);
             } else if (option === 'hire') {
                 appendMessage("I want to hire Ivan.", 'user');
                 setTimeout(() => {
-                    appendMessage("Great! Please send project details to ivanowusu3@gmail.com or WhatsApp +233 548 403 607.", 'bot');
+                    appendMessage("Great! Send Ivan your project details at <a href=\"mailto:ivanowusu3@gmail.com\">ivanowusu3@gmail.com</a> or message him on WhatsApp at <a href=\"https://wa.me/233548403607\" target=\"_blank\" rel=\"noopener noreferrer\">+233 548 403 607</a>.", 'bot');
                 }, 600);
             }
         }
@@ -610,10 +614,20 @@
 
             setTimeout(() => {
                 const lower = text.toLowerCase();
-                if(lower.includes('email') || lower.includes('phone') || lower.includes('number')) {
-                    appendMessage("Reach Ivan at: ivanowusu3@gmail.com or +233 548 403 607", 'bot');
+                if (['contact', 'email', 'phone', 'number', 'whatsapp', 'github', 'linkedin', 'social', 'reach'].some(term => lower.includes(term))) {
+                    appendMessage("You can reach Ivan at:<br>📧 <a href=\"mailto:ivanowusu3@gmail.com\">ivanowusu3@gmail.com</a><br>📞 WhatsApp: <a href=\"https://wa.me/233548403607\" target=\"_blank\" rel=\"noopener noreferrer\">+233 548 403 607</a><br>💻 GitHub: <a href=\"https://github.com/IvanOwusu\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/IvanOwusu</a><br>🔗 <a href=\"https://www.linkedin.com/in/ivan-owusu/\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a> · <a href=\"https://x.com/Ivantheson95\" target=\"_blank\" rel=\"noopener noreferrer\">X</a>", 'bot');
+                } else if (['hire', 'work together', 'opportunity', 'project proposal'].some(term => lower.includes(term))) {
+                    appendMessage("To discuss working with Ivan, email <a href=\"mailto:ivanowusu3@gmail.com\">ivanowusu3@gmail.com</a> or message him on WhatsApp at <a href=\"https://wa.me/233548403607\" target=\"_blank\" rel=\"noopener noreferrer\">+233 548 403 607</a>.", 'bot');
+                } else if (['portfolio', 'project', 'work', 'dashboard', 'imaginebuild', 'imagine build', 'analytics'].some(term => lower.includes(term))) {
+                    appendMessage("Featured work in Ivan's portfolio:<br>• <b>Trading bot development:</b> an MT5 desktop Expert Advisor using Smart Money Concepts and market data analysis.<br>• <b>Marketing analytics:</b> social media analysis, dashboards, and reports to track campaign performance and ROI, using SQL and Python.<br>• <b>ImagineBuild:</b> an AI-powered application for generating building designs and visualizing them through simulations.", 'bot');
+                } else if (['service', 'services', 'what do you do', 'expertise', 'marketing', 'mentor', 'trading bot', 'business development', 'ai', 'web development', 'coding'].some(term => lower.includes(term))) {
+                    appendMessage("Ivan's services include:<br>• Marketing analysis and data-driven marketing decisions<br>• AI training and web development<br>• Expert Advisor and automated trading bot development for financial markets<br>• Leadership mentorship and coaching<br>• Business development, strategic partnerships, and growth", 'bot');
+                } else if (['about', 'ivan', 'who are you', 'who is'].some(term => lower.includes(term))) {
+                    appendMessage("Ivan Owusu is an Agentic Coder, AI trainer, and Leadership Mentor who empowers African talent with digital skills and opportunities. He is based in Accra, Ghana.", 'bot');
+                } else if (['news', 'tech', 'fintech', 'latest'].some(term => lower.includes(term))) {
+                    appendMessage("The website features a live Tech & Fintech Pulse with curated updates from the world of technology. You can browse the latest stories in the News section.", 'bot');
                 } else {
-                    appendMessage("Thanks for your message! Please email ivanowusu3@gmail.com for inquiries.", 'bot');
+                    appendMessage("I can help with Ivan's services, portfolio projects, or contact details. Ask me about marketing analysis, AI and web development, mentorship, trading bots, ImagineBuild, or how to reach him.", 'bot');
                 }
             }, 800);
         }
