@@ -57,16 +57,19 @@
             border-bottom: 1px solid var(--border);
             background: rgba(5, 5, 5, 0.7);
         }
-        /* UPDATED LOGO STYLE */
-        .logo { 
-            font-family: 'Space Grotesk', sans-serif; 
-            font-size: 2rem; 
-            font-weight: 800; 
-            letter-spacing: 2px;
-            background: linear-gradient(to right, #fff, #bbb);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
+        .logo {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .logo img {
+            display: block;
+            width: 48px;
+            height: 48px;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 25%;
         }
         .nav-items a { color: var(--text-muted); text-decoration: none; margin-left: 2rem; transition: 0.3s; font-size: 0.95rem; font-weight: 500; }
         .nav-items a:hover, .nav-items a.active { color: white; }
@@ -196,8 +199,22 @@
             border-radius: 20px;
             overflow: hidden;
             transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
         }
         .project-card:hover { transform: translateY(-6px); border-color: var(--primary); }
+        .project-image {
+            display: block;
+            width: 100%;
+            height: clamp(210px, 22vw, 260px);
+            object-fit: contain;
+            object-position: center;
+            background: #080808;
+        }
+        .project-image.imagine-build-image {
+            background: #080808;
+        }
         .project-image-placeholder {
             min-height: 190px;
             display: flex;
@@ -212,10 +229,16 @@
         }
         .project-image-placeholder i { font-size: 2rem; color: var(--primary); }
         .project-image-placeholder span { font-size: 0.85rem; }
-        .project-content { padding: 1.5rem; }
+        .project-content {
+            padding: 1.5rem;
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            text-align: left;
+        }
         .project-content h3 { font-family: 'Space Grotesk'; font-size: 1.3rem; margin-bottom: 0.6rem; }
         .project-content p { color: var(--text-muted); font-size: 0.95rem; }
-        .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 1.2rem; }
         .project-tag {
             border: 1px solid var(--border);
             border-radius: 20px;
@@ -286,7 +309,9 @@
         /* Specific Hover Colors */
         .social-link:hover { transform: translateY(-5px) scale(1.1); border-color: transparent; }
         .social-link.li:hover { background: #0077b5; }
-        .social-link.x:hover { background: #000; border-color: white; }
+        .social-link.x:hover { background: #090909; border-color: white; }
+        .social-link.x .x-logo { font-family: Arial, sans-serif; font-size: 1.55rem; font-weight: 700; line-height: 1; }
+        .social-link.gh:hover { background: #24292f; border-color: #ffffff; }
         .social-link.wa:hover { background: #25D366; }
         .social-link.em:hover { background: var(--secondary); }
 
@@ -337,7 +362,7 @@
     <div class="orb orb-2"></div>
 
     <nav>
-        <div class="logo">IVAN</div>
+        <div class="logo"><img src="images/projects/ivan.JPG" alt="Ivan Owusu"></div>
         <div class="nav-items">
             <a href="#home" class="active">Home</a>
             <a href="#services">Services</a>
@@ -350,7 +375,7 @@
     <section id="home" class="hero">
         <div class="hero-content">
             <h1>Innovating for <br><span class="gradient-text">Africa's Future.</span></h1>
-            <p>I am Ivan Owusu. A Digital Marketer, Developer, and Leadership Mentor building AI solutions and brands for the next generation.</p>
+            <p>I am Ivan Owusu. An Agentic Coder, AI trainer, and Leadership Mentor empowering african talents with digital skills and opportunities.</p>
             
             <div class="cta-group">
                 <button class="btn btn-primary" onclick="toggleChat()">
@@ -368,8 +393,7 @@
             <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000&auto=format&fit=crop" class="hero-slide" alt="Team Leadership">
             
             <div class="badge b-1">
-                <i class="fas fa-microchip" style="color: var(--primary);"></i> Tech Innovator
-            </div>
+                <i class="fas fa-microchip" style="color: var(--primary);"></i> AI Trainer            </div>
             <div class="badge b-2">
                 <i class="fas fa-chart-line" style="color: var(--accent);"></i> Strategic Leader
             </div>
@@ -381,18 +405,18 @@
         <div class="services-grid">
             <div class="card">
                 <i class="fas fa-bullhorn"></i>
-                <h3>Digital Marketing</h3>
-                <p>Strategic campaigns, SEO, and data-driven growth hacking to scale your brand's visibility.</p>
+                <h3>Marketing Analysis</h3>
+                <p>Using Data to Drive Marketing Decisions.</p>
             </div>
             <div class="card">
                 <i class="fas fa-code"></i>
                 <h3>AI & Web Dev</h3>
-                <p>Building custom AI applications and high-performance websites using modern frameworks.</p>
+                <p>AI Trainer with Mercor.Use human intelligence in building AI solutions.</p>
             </div>
             <div class="card">
                 <i class="fas fa-pen-fancy"></i>
-                <h3>Professional Writing</h3>
-                <p>Compelling technical writing, copywriting, and content strategy that converts.</p>
+                <h3>EA/Bot Development</h3>
+                <p>Builds expert Advisors and automated trading bots for financial markets.</p>
             </div>
             <div class="card">
                 <i class="fas fa-user-tie"></i>
@@ -401,65 +425,59 @@
             </div>
             <div class="card">
                 <i class="fas fa-layer-group"></i>
-                <h3>Brand Development</h3>
-                <p>Creating unique digital identities that resonate with your target audience.</p>
+                <h3>Business Development Expert</h3>
+                <p>Creating strategic partnerships and driving growth for  startups and established companies.</p>
             </div>
         </div>
     </section>
 
     <section id="portfolio" class="section-container">
-        <h2 class="section-title">Selected Work</h2>
+        <h2 class="section-title">Portfolio</h2>
         <div class="portfolio-grid">
             <!-- Replace the placeholder content below with your project details.
                  Duplicate a project-card article to add more projects. -->
             <article class="project-card">
-                <div <img
-  class="project-image"
-  src="images/projects/trading-bot.jpg"
-  alt="Screenshot of my trading bot project"
->
->>
-                    <i class="fas fa-image" aria-hidden="true"></i>
-                    <span> <div>
-  <span>.project-image {
-    display: block;
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-}</span>
-</div>
-                </div>
+                <img
+                    class="project-image"
+                    src="images/projects/trading_bot-1-1024x606.jpg"
+                    alt="Trading Bot Project"
+                    loading="lazy"
+                >
                 <div class="project-content">
-                    <h3>Trading Bot Development</h3>
+                    <h3>Expert Advisor/Trading Bot Development</h3>
                     <p>Automated trading solution using Smart money concepts to execute trades based on market data analysis. Works on MT5 desktop version.</p>
                     <div class="project-tags">
-                        <span class="project-tag">Scripting,AI and web development,Stock and Forex Trading/span>
+                        <span class="project-tag">Scripting, AI and web development, Stock and Forex Trading</span>
                     </div>
                 </div>
             </article>
             <article class="project-card">
-                <div class="project-image-placeholder">
-                    <i class="fas fa-image" aria-hidden="true"></i>
-                    <span>Add a project image</span>
-                </div>
+                <img
+                    class="project-image"
+                    src="marketing analytics dashboard.jpg"
+                    alt="Marketing analytics dashboard"
+                    loading="lazy"
+                >
                 <div class="project-content">
-                    <h3>Project title</h3>
-                    <p>Add a short summary of the project, your role, and the result.</p>
+                    <h3>Marketing Analytics Projects</h3>
+                    <p>Analyzed social media data to provide insights for marketing campaigns. Developed dashboards and reports to track performance and ROI.</p>
                     <div class="project-tags">
-                        <span class="project-tag">Add a skill or tool</span>
+                        <span class="project-tag">SQL,Python</span>
                     </div>
                 </div>
             </article>
             <article class="project-card">
-                <div class="project-image-placeholder">
-                    <i class="fas fa-image" aria-hidden="true"></i>
-                    <span>Add a project image</span>
-                </div>
+                <img
+                    class="project-image imagine-build-image"
+                    src="ImagineBuild App.jpeg"
+                    alt="ImagineBuild App web application interface"
+                    loading="lazy"
+                >
                 <div class="project-content">
-                    <h3>Project title</h3>
-                    <p>Add a short summary of the project, your role, and the result.</p>
+                    <h3>ImagineBuild App</h3>
+                    <p> ImagineBuild App is an AI-powered web application designed to transform how we approach architectural design and structural analysis. With the help of AI, users can generate innovative building designs from simple ideas and visualize them through simulations..</p>
                     <div class="project-tags">
-                        <span class="project-tag">Add a skill or tool</span>
+                        <span class="project-tag"></span>
                     </div>
                 </div>
             </article>
@@ -490,7 +508,10 @@
                 <i class="fab fa-linkedin-in"></i>
             </a>
             <a href="https://x.com/Ivantheson95" target="_blank" class="social-link x" title="X (Twitter)">
-                <i class="fab fa-x-twitter"></i>
+                <span class="x-logo" aria-hidden="true">X</span>
+            </a>
+            <a href="https://github.com/IvanOwusu" target="_blank" class="social-link gh" title="GitHub">
+                <i class="fab fa-github"></i>
             </a>
             <a href="https://wa.me/233548403607" target="_blank" class="social-link wa" title="WhatsApp">
                 <i class="fab fa-whatsapp"></i>
